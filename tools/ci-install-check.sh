@@ -20,4 +20,6 @@ for attempt in 1 2 3 4 5 6; do # the registrar needs a moment to notice a new co
     echo "waiting for the component to be registered ($attempt)"; sleep 3
 done
 auval -v aumu Mnks Vhpl
-if [ -n "$host" ]; then "$host" "$vst3"; "$host" "AudioUnit:Synths/aumu,Mnks,Vhpl"; fi
+if [ -n "$host" ]; then # once with a small screen and once with a large one: the window has another size then
+    for screen in 681 1100; do MENEKSE_SCREEN=$screen "$host" "$vst3"; MENEKSE_SCREEN=$screen "$host" "AudioUnit:Synths/aumu,Mnks,Vhpl"; done
+fi

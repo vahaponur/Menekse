@@ -71,17 +71,24 @@ int MenekseEditor::contentHeight() const
     return h + (proc.keysOpen ? stripH : 0);
 }
 
+// Straight to the constrainer. setResizeLimits would also push the window, while it still has its old height, into the new limits:
+// below 82 % of full size that made it narrower each time a preset list was opened in EXT mode.
+void MenekseEditor::setLimits (int h)
+{
+    auto* c = getConstrainer(); c->setFixedAspectRatio ((double) baseW / (double) h); c->setSizeLimits (baseW * 5 / 10, h * 5 / 10, baseW * 2, h * 2);
+}
+
 void MenekseEditor::updateHeight()
 {
     const int h = contentHeight(); const float scale = (float) getWidth() / (float) baseW; content.setSize (baseW, h); layout();
-    getConstrainer()->setFixedAspectRatio ((double) baseW / (double) h); setResizeLimits (baseW * 5 / 10, h * 5 / 10, baseW * 2, h * 2); const int want = juce::roundToInt ((float) h * scale); if (getHeight() != want) setSize (getWidth(), want); content.repaint();
+    setLimits (h); const int want = juce::roundToInt ((float) h * scale); if (getHeight() != want) setSize (getWidth(), want); content.repaint();
 }
 
 void MenekseEditor::applyUiScale()
 {
     float s = (float) proc.uiScalePercent / 100.f;
     if (proc.uiScalePercent <= 0) { s = 1.f; if (auto* d = juce::Desktop::getInstance().getDisplays().getPrimaryDisplay()) s = juce::jmin (1.f, (float) d->userBounds.getHeight() * 0.88f / (float) (baseH + (proc.keysOpen ? stripH : 0)), (float) d->userBounds.getWidth() * 0.95f / (float) baseW); }
-    const int h = contentHeight(); content.setSize (baseW, h); getConstrainer()->setFixedAspectRatio ((double) baseW / (double) h); setResizeLimits (baseW * 5 / 10, h * 5 / 10, baseW * 2, h * 2); setSize (juce::roundToInt ((float) baseW * s), juce::roundToInt ((float) h * s));
+    const int h = contentHeight(); content.setSize (baseW, h); setLimits (h); setSize (juce::roundToInt ((float) baseW * s), juce::roundToInt ((float) h * s));
 }
 void MenekseEditor::resized() { content.setTransform (juce::AffineTransform::scale ((float) getWidth() / (float) baseW)); }
 

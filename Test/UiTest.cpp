@@ -62,6 +62,16 @@ int main (int argc, char** argv)
         check (p.getPatternName (false, 14) == "inB" && p.getPatternName (false, 2) != "inB", "while bank B is shown, a clip dropped on button 3 goes to B3, not A3"); h.press ({ 1005, 840 }); pump (80); h.click ({ 1135, 589 }); pump (80); check (p.hostNoteMode(), "M19: HOST NOTE tab"); h.click ({ 1027, 589 }); pump (80);
         h.press ({ 1005, 634 }); run (8); const bool on = p.isRunning(); h.press ({ 1005, 634 }); run (8); check (on && ! p.isRunning(), "M18: START/STOP");
         const int full = e.getHeight(); h.click ({ 36, 317 }); pump (100); const int small = e.getHeight(); check ((int) p.param (P::mode) == 0 && small < full * 6 / 10, "M17: EXT hides the sequencer, the window folds to " + juce::String (small) + " of " + juce::String (full) + " px"); h.click ({ 79, 290 }); pump (100); check (e.getHeight() == full, "SEQ unfolds it again");
+        // small windows, as on a small screen: only the height may change when something folds or opens
+        juce::String bad; h.click ({ 36, 317 }); pump (100);
+        for (int w : { 600, 700, 806, 960, 1065, 1200 })
+        {
+            auto fits = [&] (const char* what) { pump (60); const int want = juce::roundToInt ((float) e.contentHeight() * (float) w / (float) MenekseEditor::baseW); if (e.getWidth() != w || e.getHeight() != want) bad << w << " " << what << ": " << e.getWidth() << " x " << e.getHeight() << " not " << want << "; "; };
+            e.setSize (w, juce::roundToInt ((float) e.contentHeight() * (float) w / (float) MenekseEditor::baseW)); fits ("EXT"); const int folded = e.contentHeight();
+            h.click ({ 590, 58 }); fits ("list open"); if (e.contentHeight() != 760) bad << w << " the list did not open; "; h.click ({ 590, 58 }); fits ("list closed"); if (e.contentHeight() != folded) bad << w << " the list did not close; ";
+            h.press ({ 924, 306 }); fits ("MORE"); h.press ({ 924, 306 }); fits ("MORE closed"); h.click ({ 79, 290 }); fits ("SEQ"); h.click ({ 36, 317 }); fits ("EXT again");
+        }
+        check (bad.isEmpty(), "the window keeps its width at every size when the sequencer, a preset list or MORE opens and closes " + bad); h.click ({ 79, 290 }); pump (100);
     }
     // ---- right-click menu
     {

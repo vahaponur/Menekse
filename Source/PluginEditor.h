@@ -79,6 +79,7 @@ private:
     void syncMode();
     void syncTuning();
     void updateHeight();
+    void setLimits (int contentH);
     void applyUiScale();
     void timerCallback() override;
     void showMenu();

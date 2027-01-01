@@ -1,6 +1,7 @@
 // The installed plug-in inside a real host: loads the VST3 or AU bundle, opens its window, clicks presets in the SYNTHESIS and SCENE
 // lists like a hand would, and meanwhile plays a MIDI line into it.   argv[1] = path of a .vst3 or .component, or the identifier
 // of an installed Audio Unit ("AudioUnit:Synths/aumu,Mnks,Vhpl"), argv[2] = scratch file
+// MENEKSE_SCREEN=681 pretends that the screen has only 681 usable points from top to bottom, as on GitHub Actions: a smaller window.
 #import <AppKit/AppKit.h>
 #import <AudioToolbox/AudioToolbox.h>
 #import <objc/runtime.h>          // before JUCE: both have a Point and a Component
@@ -15,6 +16,11 @@ struct Transport : juce::AudioPlayHead
     juce::int64 samples = 0; bool playing = true; double bpm = 126.0, sr = 48000.0;
     juce::Optional<PositionInfo> getPosition() const override
     { PositionInfo i; i.setIsPlaying (playing); i.setBpm (bpm); i.setTimeInSamples (samples); i.setTimeInSeconds ((double) samples / sr); i.setPpqPosition ((double) samples / sr * bpm / 60.0); i.setTimeSignature (juce::AudioPlayHead::TimeSignature { 4, 4 }); return i; }
+};
+
+struct SizeLog : juce::ComponentListener          // MENEKSE_TRACE=1: every size the window of the plug-in goes through
+{
+    void componentMovedOrResized (juce::Component& c, bool, bool resized) override { if (resized) std::printf ("   size %d x %d\n", c.getWidth(), c.getHeight()); }
 };
 
 struct Host
@@ -74,15 +80,18 @@ static juce::String registerComponent (const juce::String& path)
 
 int main (int argc, char** argv)
 {
-    setvbuf (stdout, nullptr, _IONBF, 0); juce::ScopedJuceInitialiser_GUI init; [NSApp setActivationPolicy: NSApplicationActivationPolicyProhibited];        // never takes the keyboard from the person at the desk
+    setvbuf (stdout, nullptr, _IONBF, 0);
+    if (const int usable = juce::SystemStats::getEnvironmentVariable ("MENEKSE_SCREEN", "0").getIntValue(); usable > 0)
+        method_setImplementation (class_getInstanceMethod ([NSScreen class], @selector (visibleFrame)), imp_implementationWithBlock (^(NSScreen* screen) { NSRect f = screen.frame; f.size.height = usable; return f; }));
+    juce::ScopedJuceInitialiser_GUI init; [NSApp setActivationPolicy: NSApplicationActivationPolicyProhibited];        // never takes the keyboard from the person at the desk
     if (argc < 2) return 2;
     juce::String which (argv[1]); if (which.trimCharactersAtEnd ("/").endsWith (".component")) { std::printf ("== %s\n", argv[1]); which = registerComponent (which); }
     const bool au = which.startsWith ("AudioUnit"); std::printf ("== %s\n", which.toRawUTF8());
     std::unique_ptr<juce::AudioPluginFormat> format; if (au) format = std::make_unique<juce::AudioUnitPluginFormat>(); else format = std::make_unique<juce::VST3PluginFormat>();
     juce::OwnedArray<juce::PluginDescription> types; format->findAllTypesForFile (types, which); if (types.isEmpty()) { std::printf ("no plug-in found\n"); return 2; }
-    Host h; juce::String error; h.plug = format->createInstanceFromDescription (*types[0], 48000.0, 256, error); if (h.plug == nullptr) { std::printf ("%s\n", error.toRawUTF8()); return 2; }
+    SizeLog sizes; const bool traceSizes = juce::SystemStats::getEnvironmentVariable ("MENEKSE_TRACE", {}).isNotEmpty(); Host h; juce::String error; h.plug = format->createInstanceFromDescription (*types[0], 48000.0, 256, error); if (h.plug == nullptr) { std::printf ("%s\n", error.toRawUTF8()); return 2; }
     h.plug->setPlayHead (&h.transport); h.plug->setPlayConfigDetails (0, 2, 48000, 256); h.plug->prepareToPlay (48000, 256);
-    h.ed.reset (h.plug->createEditorIfNeeded()); h.window = std::make_unique<juce::Component>(); h.window->setOpaque (true); h.window->setSize (h.ed->getWidth(), h.ed->getHeight()); h.window->addAndMakeVisible (*h.ed); h.window->setTopLeftPosition (-6000, 0);
+    h.ed.reset (h.plug->createEditorIfNeeded()); if (traceSizes) h.ed->addComponentListener (&sizes); h.window = std::make_unique<juce::Component>(); h.window->setOpaque (true); h.window->setSize (h.ed->getWidth(), h.ed->getHeight()); h.window->addAndMakeVisible (*h.ed); h.window->setTopLeftPosition (-6000, 0);
     h.window->addToDesktop (juce::ComponentPeer::windowIgnoresKeyPresses); [[(NSView*) h.window->getPeer()->getNativeHandle() window] setAnimationBehavior: NSWindowAnimationBehaviorNone]; h.window->setVisible (true); pump (600);
     {   // the window stays off the screen, so "which window is at this point?" has to be answered here or JUCE ignores the click
         const NSInteger number = [[(NSView*) h.window->getPeer()->getNativeHandle() window] windowNumber];
@@ -110,7 +119,7 @@ int main (int argc, char** argv)
         r.clear(); r.play (200); juce::String s; for (auto* n : { "Cut Off Freq", "Resonance", "Env Mod", "Decay", "Accent", "Drive" }) s << r.text (n) << "|"; check (r.text (mode) == ext && s == kept && r.sent == r.back, "the project is saved and opened again: EXT and the sound are back");
     }
     // ---- cancel
-    h.synthList(); h.row (9); const auto other = sound(); h.cancel(); pump (80); h.clear(); h.play (120); check (other != kept && sound() == kept && h.text (mode) == ext && samePart(), "CANCEL returns to the earlier sound, still EXT");
+    h.synthList(); if (argc > 2) h.picture (juce::String (argv[2]) + "_list.png"); h.row (9); if (argc > 2) h.picture (juce::String (argv[2]) + "_row9.png"); const auto other = sound(); h.cancel(); pump (80); h.clear(); h.play (120); { const bool a = other != kept, b = sound() == kept, c = h.text (mode) == ext, d = samePart(); check (a && b && c && d, "CANCEL returns to the earlier sound, still EXT"); if (! (a && b && c && d)) std::printf ("   another sound before CANCEL %d, earlier sound back %d, EXT %d, same line %d (%d in, %d out, level %.3f)\n   kept  %s\n   other %s\n   now   %s\n", a, b, c, d, (int) h.sent.size(), (int) h.back.size(), h.sum / h.blocks, kept.toRawUTF8(), other.toRawUTF8(), sound().toRawUTF8()); }
 
     // ---- a scene is the whole instrument: the play mode and the patterns come with it
     const int before = h.plug->getCurrentProgram(); h.sceneList(); h.row (5); pump (100); const auto sceneMode = h.text (mode); h.clear(); h.play (200); int own = 0; for (int n : h.back) own += std::find (h.sent.begin(), h.sent.end(), n) == h.sent.end();
