@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# Packs a finished Release build into one downloadable archive plus its SHA-256 checksum.
+# Packs a finished Release build into the downloads: one archive, on macOS and Windows also an installer, and the
+# SHA-256 checksum of each.
 #
 #   tools/package.sh <platform-label> [build-dir] [output-dir]
 #   tools/package.sh macOS-universal build dist
@@ -80,12 +81,24 @@ JUCE:      https://github.com/juce-framework/JUCE/tree/${JUCE_COMMIT:-8.0.15}
 Compiler:  $compiler
 TXT
 
-# ---- archive + checksum
+# ---- the installer that people double-click
+case "$label" in
+    macOS-*)   installer="Menekse-$version-macOS-installer.pkg" ;;
+    Windows-*) installer="Menekse-$version-Windows-installer.exe" ;;
+    *)         installer="" ;;
+esac
+if [ -n "$installer" ]; then
+    ./tools/make-installer.sh "$stage" instrument Menekse "Menekşe" "$version" com.asyncedlabs.menekse "$out/$installer"
+fi
+
+# ---- archive + checksums
 cd "$out"
 case "$label" in
     macOS-*)   archive="$name.zip";    ditto -c -k --norsrc --keepParent "$name" "$archive" ;;
     Windows-*) archive="$name.zip";    cmake -E tar cf "$archive" --format=zip "$name" ;;
     Linux-*)   archive="$name.tar.gz"; tar -czf "$archive" "$name" ;;
 esac
-if command -v sha256sum >/dev/null; then sha256sum "$archive"; else shasum -a 256 "$archive"; fi > "$archive.sha256"
-cat "$name/BUILD-INFO.txt" "$archive.sha256"
+cat "$name/BUILD-INFO.txt"
+for file in "$archive" ${installer:+"$installer"}; do
+    if command -v sha256sum >/dev/null; then sha256sum "$file"; else shasum -a 256 "$file"; fi | tee "$file.sha256"
+done

@@ -10,7 +10,7 @@ set(CMAKE_MSVC_RUNTIME_LIBRARY "MultiThreaded$<$<CONFIG:Debug>:Debug>")
 
 # The one place where the version lives. A release tag has to match it (v3.0.0).
 # Builds are native; the download for macOS is made with -DCMAKE_OSX_ARCHITECTURES="arm64;x86_64".
-project(Menekse VERSION 3.0.1 LANGUAGES C CXX)
+project(Menekse VERSION 3.0.2 LANGUAGES C CXX)
 
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)

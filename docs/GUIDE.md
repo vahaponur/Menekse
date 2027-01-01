@@ -20,19 +20,36 @@ This guide is for people who open Menekşe for the first time. Read it from star
 
 ## Install
 
-[Download the latest version](https://github.com/vahaponur/Menekse/releases/latest), unpack it and follow the steps for your system. There is no installer. You only copy files into the right folder.
+[Download the latest version](https://github.com/vahaponur/Menekse/releases/latest) and follow the steps for your system.
 
-### macOS (11 or newer, Apple Silicon and Intel)
+**macOS**
 
-1. In Finder, choose **Go → Go to Folder**, open the folder from this table and copy the file you need into it:
+1. Download `Menekse-<version>-macOS-installer.pkg` and double-click it. macOS says that it was not opened. Click **Done**.
+2. Open **System Settings > Privacy & Security**, scroll down and click **Open Anyway** next to the name of the file. Enter your Mac password.
+3. In the installer, click **Continue** and **Install**.
 
-   | File | Where to | For |
-   |---|---|---|
-   | `Menekse.vst3` | `~/Library/Audio/Plug-Ins/VST3/` | Ableton Live, Cubase, Bitwig, FL Studio, Reaper and others |
-   | `Menekse.component` | `~/Library/Audio/Plug-Ins/Components/` | Logic Pro, GarageBand, Live and others |
-   | `Menekse.app` | Applications | Playing without a DAW |
+**Windows**
 
-2. Menekşe is not notarized by Apple, so macOS blocks the downloaded files. In Terminal, run the lines for the files you copied:
+1. Download `Menekse-<version>-Windows-installer.exe` and double-click it.
+2. If you see "Windows protected your PC", click **More info** and **Run anyway**. Then allow the installer to make changes.
+3. Click **Install**, then **Finish**.
+
+**Linux**
+
+1. Unpack `Menekse-<version>-Linux-x64.tar.gz` and copy the whole `Menekse.vst3` folder to `~/.vst3/`.
+2. The `Menekse` file is the standalone app and runs from any folder. If it does not open, a system library may be missing. The command that installs them on Ubuntu and Debian is in the `INSTALL.txt` of the download.
+
+Then open your music program and look for **Menekse** by **Asynced Labs**. If it is not in the list yet, rescan plugins in the settings of your music program.
+
+> **Why does my system warn me?** The files are not signed with a paid Apple or Microsoft certificate. The warning appears once, when you open the installer. Nothing has to be typed into Terminal.
+
+<details>
+<summary><b>Install by hand, without the installer</b></summary>
+
+**macOS:** unpack `Menekse-<version>-macOS-universal.zip`. In Finder, **Go > Go to Folder** opens a folder by its path.
+
+1. Copy `Menekse.vst3` to `~/Library/Audio/Plug-Ins/VST3/`. For Logic Pro and GarageBand, copy `Menekse.component` to `~/Library/Audio/Plug-Ins/Components/`. `Menekse.app` is the standalone app and goes into Applications.
+2. macOS blocks files that were downloaded and copied by hand. Run the line for each file you copied in Terminal:
 
    ```bash
    xattr -dr com.apple.quarantine ~/Library/Audio/Plug-Ins/VST3/Menekse.vst3
@@ -46,23 +63,9 @@ This guide is for people who open Menekşe for the first time. Read it from star
    xattr -dr com.apple.quarantine /Applications/Menekse.app
    ```
 
-   This removes the "downloaded from the internet" mark from the file. Before you do that, you can [check that the file really came from this project](../README.md#where-the-downloads-come-from).
+**Windows:** unpack `Menekse-<version>-Windows-x64.zip` and copy the whole `Menekse.vst3` folder to `C:\Program Files\Common Files\VST3\`. `Menekse.exe` is the standalone app and runs from any folder.
 
-3. Rescan plugins in your DAW. In Live: **Settings → Plug-Ins → Rescan**.
-
-### Windows (10 or newer, 64-bit)
-
-1. Copy the **whole** `Menekse.vst3` **folder** to `C:\Program Files\Common Files\VST3\`.
-2. `Menekse.exe` is the standalone app. You can open it from any folder. If SmartScreen warns you, choose **More info → Run anyway**.
-3. Rescan plugins in your DAW.
-
-### Linux (x86-64, glibc 2.35 or newer, for example Ubuntu 22.04 and later)
-
-1. Copy the **whole** `Menekse.vst3` **folder** to `~/.vst3/`.
-2. The `Menekse` file is the standalone app.
-3. Rescan plugins in your DAW.
-
-If it does not open, a system library may be missing. The command that installs them on Ubuntu and Debian is in the `INSTALL.txt` of the download.
+</details>
 
 ### What is it called in the list?
 
@@ -70,7 +73,7 @@ It is an instrument (synth) named **Menekse**, without the ş, by **Asynced Labs
 
 ### Removing it
 
-Delete the files you copied. To delete your own presets too, remove the folder listed under [Your own files](#your-own-files).
+On Windows, open **Settings > Apps** and uninstall Menekşe. On macOS, delete `Menekse.vst3` and `Menekse.component` from the two folders named under "Install by hand", and the app from the Applications folder in your home folder. If you installed by hand, delete the files you copied. To delete your own presets too, remove the folder listed under [Your own files](#your-own-files).
 
 ---
 
@@ -299,8 +302,8 @@ Scenes end in `.menekse`, other presets and patterns in `.mnk`, and controller a
 
 | Problem | What to check |
 |---|---|
-| The DAW does not show it | Is the file in the right folder? On macOS, did you run the `xattr` line? Rescan plugins, and restart the DAW if needed. Search for **Menekse**. |
-| macOS says it is "damaged" or "cannot be verified" | This is because the file is not signed. The `xattr` line under [Install](#macos-11-or-newer-apple-silicon-and-intel) solves it. |
+| The DAW does not show it | Rescan plugins, and restart the DAW if needed. If you installed by hand: is the file in the right folder, and on macOS, did you run the `xattr` line? Search for **Menekse**. |
+| macOS says it is "damaged" or "cannot be verified" | This is because the file is not signed. [Install](#install) shows how to open it anyway. |
 | It is missing in Logic or GarageBand | Make sure that you copied `Menekse.component`. These programs do not open VST3. |
 | Another line plays along with mine | PLAY MODE is still on SEQ. Turn it to EXT. |
 | My line changed when I changed the sound | You used the SCENE list. Use SYNTHESIS to change only the sound. |

@@ -1,5 +1,8 @@
 Menekşe: macOS 11 or newer (Apple Silicon and Intel)
 
+The easy way is Menekse-...-macOS-installer.pkg from the same download page. These steps are for
+installing by hand.
+
 1. Copy what you need into your own Library folder (Finder: Go > Go to Folder):
      Menekse.vst3       ->  ~/Library/Audio/Plug-Ins/VST3/
      Menekse.component  ->  ~/Library/Audio/Plug-Ins/Components/     (Audio Unit: Logic Pro, GarageBand)

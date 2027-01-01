@@ -146,6 +146,15 @@ jobs:
         if: runner.os == 'macOS'
         run: ./tools/ci-install-check.sh dist/Menekse-*.zip build/MenekseHostTest_artefacts/Release/MenekseHostTest
 
+      # Installs over what the step before has installed, so this also tests an update.
+      - name: Run the installer and check what it installs
+        if: runner.os != 'Linux'
+        env:
+          LABEL: ${{ matrix.label }}
+        run: |
+          installer="$(ls dist/*-installer.pkg dist/*-installer.exe 2>/dev/null || true)"
+          ./tools/check-installer.sh "$installer" dist/Menekse-*-"$LABEL" instrument Menekse
+
       - name: Keep the tests for the Intel Mac
         if: runner.os == 'macOS'
         run: tar -czf tests-macOS.tar.gz build/Menekse*Test_artefacts build/MenekseDumpV2_artefacts
@@ -166,6 +175,8 @@ jobs:
           path: |
             dist/*.zip
             dist/*.tar.gz
+            dist/*-installer.pkg
+            dist/*-installer.exe
             dist/*.sha256
           if-no-files-found: error
           compression-level: 0
@@ -211,6 +222,11 @@ jobs:
       - name: Install the download as INSTALL.txt says and check it
         run: ./tools/ci-install-check.sh dist/Menekse-*.zip build/MenekseHostTest_artefacts/Release/MenekseHostTest
 
+      - name: Run the installer and check what it installs
+        run: |
+          ditto -x -k dist/Menekse-*.zip "$RUNNER_TEMP/unpacked"
+          ./tools/check-installer.sh dist/*-installer.pkg "$RUNNER_TEMP"/unpacked/* instrument Menekse
+
   # Signs a public statement that ties each download to this repository, commit and workflow run.
   # Anyone can check it with: gh attestation verify <file> --repo <owner>/<repository>
   provenance:
@@ -236,6 +252,8 @@ jobs:
           subject-path: |
             dist/*.zip
             dist/*.tar.gz
+            dist/*-installer.pkg
+            dist/*-installer.exe
 
   # Only for version tags, and only after everything above has passed.
   draft-release:
@@ -266,6 +284,6 @@ jobs:
           cd dist
           sha256sum --check ./*.sha256
           cat ./*.sha256 > SHA256SUMS.txt
-          gh release create "$GITHUB_REF_NAME" ./*.zip ./*.tar.gz SHA256SUMS.txt \
+          gh release create "$GITHUB_REF_NAME" ./*-installer.pkg ./*-installer.exe ./*.zip ./*.tar.gz SHA256SUMS.txt \
             --repo "$GITHUB_REPOSITORY" --verify-tag --draft \
             --title "Menekşe ${GITHUB_REF_NAME#v}" --notes-file ../notes.md

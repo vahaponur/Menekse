@@ -36,20 +36,44 @@ Menekşe plays one note at a time through a filter that can be pushed until it w
 
 | System | File | Status |
 | --- | --- | --- |
-| macOS 11 or newer, Apple Silicon and Intel | `Menekse-<version>-macOS-universal.zip` | Passes the automatic tests on both kinds of Mac. Not tried by hand in a DAW |
-| Windows 10 or newer, 64-bit | `Menekse-<version>-Windows-x64.zip` | Passes the automatic tests. Not tried on a real computer or in a DAW |
+| macOS 11 or newer, Apple Silicon and Intel | `Menekse-<version>-macOS-installer.pkg` | Passes the automatic tests on both kinds of Mac. Not tried by hand in a DAW |
+| Windows 10 or newer, 64-bit | `Menekse-<version>-Windows-installer.exe` | Passes the automatic tests. Not tried on a real computer or in a DAW |
 | Linux x86-64, glibc 2.35 or newer | `Menekse-<version>-Linux-x64.tar.gz` | Passes the automatic tests. Not tried on a real computer or in a DAW |
 
-There is no installer, and there are no AAX (Pro Tools), VST2, CLAP or LV2 versions. Windows and Linux on ARM are not supported.
+The installers put the plugin and the standalone app in the right place. The `.zip` files on the same page are for installing by hand.
+
+There are no AAX (Pro Tools), VST2, CLAP or LV2 versions. Windows and Linux on ARM are not supported.
 
 ## Install
 
-Unpack the file and copy the plugin into the folder for your system. The same steps are in the `INSTALL.txt` inside each download.
-
 **macOS**
 
+1. Download `Menekse-<version>-macOS-installer.pkg` and double-click it. macOS says that it was not opened. Click **Done**.
+2. Open **System Settings > Privacy & Security**, scroll down and click **Open Anyway** next to the name of the file. Enter your Mac password.
+3. In the installer, click **Continue** and **Install**.
+
+**Windows**
+
+1. Download `Menekse-<version>-Windows-installer.exe` and double-click it.
+2. If you see "Windows protected your PC", click **More info** and **Run anyway**. Then allow the installer to make changes.
+3. Click **Install**, then **Finish**.
+
+**Linux**
+
+1. Unpack `Menekse-<version>-Linux-x64.tar.gz` and copy the whole `Menekse.vst3` folder to `~/.vst3/`.
+2. The `Menekse` file is the standalone app and runs from any folder.
+
+Then open your music program and look for **Menekse** by **Asynced Labs**. If it is not in the list yet, rescan plugins in the settings of your music program.
+
+> **Why does my system warn me?** The files are not signed with a paid Apple or Microsoft certificate. The warning appears once, when you open the installer. Nothing has to be typed into Terminal.
+
+<details>
+<summary><b>Install by hand, without the installer</b></summary>
+
+**macOS:** unpack `Menekse-<version>-macOS-universal.zip`. In Finder, **Go > Go to Folder** opens a folder by its path.
+
 1. Copy `Menekse.vst3` to `~/Library/Audio/Plug-Ins/VST3/`. For Logic Pro and GarageBand, copy `Menekse.component` to `~/Library/Audio/Plug-Ins/Components/`. `Menekse.app` is the standalone app and goes into Applications.
-2. Open Terminal and run the line for each file you copied:
+2. macOS blocks files that were downloaded and copied by hand. Run the line for each file you copied in Terminal:
 
    ```bash
    xattr -dr com.apple.quarantine ~/Library/Audio/Plug-Ins/VST3/Menekse.vst3
@@ -63,19 +87,9 @@ Unpack the file and copy the plugin into the folder for your system. The same st
    xattr -dr com.apple.quarantine /Applications/Menekse.app
    ```
 
-**Windows**
+**Windows:** unpack `Menekse-<version>-Windows-x64.zip` and copy the whole `Menekse.vst3` folder to `C:\Program Files\Common Files\VST3\`. `Menekse.exe` is the standalone app and runs from any folder.
 
-1. Copy the whole `Menekse.vst3` folder to `C:\Program Files\Common Files\VST3\`.
-2. `Menekse.exe` is the standalone app and runs from any folder. If SmartScreen warns you, choose **More info**, then **Run anyway**.
-
-**Linux**
-
-1. Copy the whole `Menekse.vst3` folder to `~/.vst3/`.
-2. The `Menekse` file is the standalone app and runs from any folder.
-
-Then rescan plugins in your DAW. Look for the instrument **Menekse** by **Asynced Labs**.
-
-> **Why does my system warn me?** The files are not signed with a paid Apple or Microsoft certificate. macOS blocks unsigned downloads, and the `xattr` lines above remove that block. You can check where a file came from first, as described next.
+</details>
 
 ## Where the downloads come from
 
