@@ -24,7 +24,7 @@ This guide is for people who open Menekşe for the first time. Read it from star
 
 **macOS**
 
-1. Download `Menekse-<version>-macOS-installer.pkg` and double-click it. macOS says that it was not opened. Click **Done**.
+1. Download `Menekse-<version>-macOS-installer.pkg` and double-click it. macOS says that it was not opened. Click **Done** (not **Move to Trash**).
 2. Open **System Settings > Privacy & Security**, scroll down and click **Open Anyway** next to the name of the file. Enter your Mac password.
 3. In the installer, click **Continue** and **Install**.
 
