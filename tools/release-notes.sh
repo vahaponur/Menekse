@@ -12,7 +12,7 @@ esac
 changes="$(awk -v v="$version" '/^## /{on = ($2 == v)} on && !/^## /' CHANGELOG.md)"
 if [ -z "$(tr -d '[:space:]' <<< "$changes")" ]; then echo "CHANGELOG.md has no entry for $version" >&2; exit 1; fi
 sed "s/@VERSION@/$version/g" .github/release-notes.md
-printf '\n## Yenilikler / Changes\n%s\n' "$changes"
+printf '\n## What is in it\n%s\n' "$changes"
 if [ -n "${GITHUB_RUN_ID:-}" ]; then
     printf '\nBuilt from commit %s by [this workflow run](%s/%s/actions/runs/%s).\n' "$GITHUB_SHA" "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" "$GITHUB_RUN_ID"
 fi

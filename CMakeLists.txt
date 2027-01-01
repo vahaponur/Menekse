@@ -10,7 +10,7 @@ set(CMAKE_MSVC_RUNTIME_LIBRARY "MultiThreaded$<$<CONFIG:Debug>:Debug>")
 
 # The one place where the version lives. A release tag has to match it (v3.0.0).
 # Builds are native; the download for macOS is made with -DCMAKE_OSX_ARCHITECTURES="arm64;x86_64".
-project(Menekse VERSION 3.0.0 LANGUAGES C CXX)
+project(Menekse VERSION 3.0.1 LANGUAGES C CXX)
 
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -55,9 +55,9 @@ if(APPLE)
 endif()
 
 juce_add_plugin(Menekse
-    COMPANY_NAME "Vahap Labs"
-    COMPANY_COPYRIGHT "Copyright (C) 2026-2027 Vahap Labs, AGPL-3.0"
-    BUNDLE_ID com.vahaplabs.menekse
+    COMPANY_NAME "Asynced Labs"
+    COMPANY_COPYRIGHT "Copyright (C) 2026-2027 Asynced Labs, AGPL-3.0"
+    BUNDLE_ID com.asyncedlabs.menekse
     IS_SYNTH TRUE
     NEEDS_MIDI_INPUT TRUE
     NEEDS_MIDI_OUTPUT TRUE

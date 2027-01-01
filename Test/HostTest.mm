@@ -82,7 +82,7 @@ static juce::String registerComponent (const juce::String& path)
     void* factory = [bundle load] ? CFBundleGetFunctionPointerForName (CFBundleGetBundleWithIdentifier ((CFStringRef) [bundle bundleIdentifier]), CFSTR ("MenekseAUFactory")) : nullptr;
     if (factory == nullptr) return {};
     AudioComponentDescription d { kAudioUnitType_MusicDevice, 'MnkF', 'Vhpl', 0, 0 };
-    return AudioComponentRegister (&d, CFSTR ("Vahap Labs: Menekse (file)"), 0x30000, (AudioComponentFactoryFunction) factory) != nullptr ? "AudioUnit:Synths/aumu,MnkF,Vhpl" : "";
+    return AudioComponentRegister (&d, CFSTR ("Asynced Labs: Menekse (file)"), 0x30000, (AudioComponentFactoryFunction) factory) != nullptr ? "AudioUnit:Synths/aumu,MnkF,Vhpl" : "";
 }
 
 int main (int argc, char** argv)

@@ -331,7 +331,7 @@ int main (int argc, char** argv)
         me->setTheme (0); me->setSize (MenekseEditor::baseW, me->contentHeight());
         shot.prepare (*me);
         juce::MessageManager::getInstance()->runDispatchLoopUntil (150);
-        auto img = ed->createComponentSnapshot (ed->getLocalBounds(), false, 1.5f);
+        auto img = ed->createComponentSnapshot (ed->getLocalBounds(), false, 2.f);
         juce::File png = outDir.getChildFile (juce::String (shot.file) + ".png"); png.deleteFile();
         juce::PNGImageFormat fmt; juce::FileOutputStream os (png); fmt.writeImageToStream (img, os);
         std::printf ("wrote %s (%d x %d)\n", png.getFileName().toRawUTF8(), ed->getWidth(), ed->getHeight());

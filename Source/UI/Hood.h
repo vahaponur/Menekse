@@ -36,7 +36,7 @@ public:
         // emblem: a violet with five petals
         { const juce::Point<float> c { 48.f, 56.f }; for (int i = 0; i < 5; ++i) { juce::Path pe; pe.addEllipse (-9.5f, -27.f, 19.f, 24.f); g.setColour (p.print.withAlpha (i == 0 || i == 1 || i == 4 ? 1.f : 0.86f)); g.fillPath (pe, juce::AffineTransform::rotation ((float) i * juce::MathConstants<float>::twoPi / 5.f).translated (c.x, c.y)); } g.setColour (p.body); g.fillEllipse (c.x - 6.5f, c.y - 6.5f, 13.f, 13.f); g.setColour (p.ledRed); g.fillEllipse (c.x - 3.f, c.y - 3.f, 6.f, 6.f); }
         const juce::String n (juce::CharPointer_UTF8 ("Menek\xc5\x9f" "e")); g.setFont (th::logo (46.f)); g.setColour (p.grooveDark.withAlpha (0.6f)); g.drawText (n, 86, 15, 250, 56, juce::Justification::centredLeft, false); g.setColour (p.print); g.drawText (n, 84, 13, 250, 56, juce::Justification::centredLeft, false); g.setFont (th::logo (20.f)); g.setColour (p.printDim); g.drawText ("Acid Line", 88, 66, 130, 26, juce::Justification::centredLeft, false);
-        th::caption (g, "VAHAP LABS  MN-3", { 200.f, 74.f, 140.f, 14.f }, 9.5f, juce::Justification::centredLeft, p.printDim); hatch (g, "OPEN", p.printDim);
+        th::caption (g, "ASYNCED LABS  MN-3", { 200.f, 74.f, 140.f, 14.f }, 9.5f, juce::Justification::centredLeft, p.printDim); hatch (g, "OPEN", p.printDim);
     }
     void resized() override { name.setBounds (14, 8, 330, 34); int x = 10; for (auto* k : pots) { k->setBounds (x, 46, 38, 56); x += 38; } click->setBounds (362, 68, 22, 32); }
     void mouseDown (const juce::MouseEvent& e) override { if (latch().expanded (6.f).contains (e.position) || (! isOpen() && e.position.x > 330.f)) setOpen (! isOpen()); }

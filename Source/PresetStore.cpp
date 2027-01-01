@@ -7,9 +7,9 @@ juce::File PresetStore::dataDir()
     if (testDir() != juce::File()) return testDir();
     const auto base = juce::File::getSpecialLocation (juce::File::userApplicationDataDirectory);      // ~/Library, %APPDATA% or ~/.config
    #if JUCE_MAC
-    return base.getChildFile ("Application Support/Vahap Labs/Menekse");
+    return base.getChildFile ("Application Support/Asynced Labs/Menekse");
    #else
-    return base.getChildFile ("Vahap Labs").getChildFile ("Menekse");
+    return base.getChildFile ("Asynced Labs").getChildFile ("Menekse");
    #endif
 }
 void PresetStore::setDataDirForTests (const juce::File& f) { testDir() = f; }
@@ -33,7 +33,7 @@ void PresetStore::rescan (Kind k)
     auto& list = lists[(int) k];
     list.clear();
     auto addFactory = [&] (const juce::String& name, int index, const juce::StringArray& tags, const juce::String& desc)
-    { Entry e; e.kind = k; e.name = name; e.index = index; e.tags = tags; e.author = "Vahap Labs"; e.description = desc; list.push_back (std::move (e)); };
+    { Entry e; e.kind = k; e.name = name; e.index = index; e.tags = tags; e.author = "Asynced Labs"; e.description = desc; list.push_back (std::move (e)); };
 
     if (k == Kind::Scene || k == Kind::Synth)
     {
