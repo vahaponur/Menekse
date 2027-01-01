@@ -1,0 +1,16 @@
+Menekşe: Linux, 64 bit (x86-64, glibc 2.35 veya üstü)
+
+1. Menekse.vst3 klasörünü (klasörün tamamını) ~/.vst3/ içine kopyala.
+   Menekse dosyası tek başına çalışan sürümdür; her klasörden çalışır.
+2. DAW'ında plugin'leri yeniden tarat. Enstrüman olarak "Menekse" adıyla, üretici "Vahap Labs" altında görünür.
+
+Kaldırmak için kopyaladığın dosyaları sil. Kendi presetlerin burada durur:  ~/.config/Vahap Labs/Menekse/
+
+----------------------------------------------------------------------------------------------------
+Menekşe: Linux, 64-bit (x86-64, glibc 2.35 or newer)
+
+1. Copy the whole Menekse.vst3 folder to ~/.vst3/
+   The Menekse file is the standalone version and runs from any folder.
+2. Rescan plug-ins in your DAW. Menekse is an instrument by "Vahap Labs".
+
+To remove it, delete the files you copied. Your own presets are in  ~/.config/Vahap Labs/Menekse/

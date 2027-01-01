@@ -1,0 +1,18 @@
+Menekşe: Windows 10 veya üstü, 64 bit
+
+1. Menekse.vst3 klasörünü (klasörün tamamını) şuraya kopyala:  C:\Program Files\Common Files\VST3\
+   Menekse.exe tek başına çalışan sürümdür; her klasörden çalışır.
+2. Bu sürüm kod imzalı değildir. Windows SmartScreen uyarısı gösterebilir: Ek bilgi > Yine de çalıştır.
+3. DAW'ında plugin'leri yeniden tarat. Enstrüman olarak "Menekse" adıyla, üretici "Vahap Labs" altında görünür.
+
+Kaldırmak için kopyaladığın dosyaları sil. Kendi presetlerin burada durur:  %APPDATA%\Vahap Labs\Menekse\
+
+----------------------------------------------------------------------------------------------------
+Menekşe: Windows 10 or newer, 64-bit
+
+1. Copy the whole Menekse.vst3 folder to  C:\Program Files\Common Files\VST3\
+   Menekse.exe is the standalone version and runs from any folder.
+2. This build is not code-signed. Windows may show a SmartScreen warning: More info > Run anyway.
+3. Rescan plug-ins in your DAW. Menekse is an instrument by "Vahap Labs".
+
+To remove it, delete the files you copied. Your own presets are in  %APPDATA%\Vahap Labs\Menekse\

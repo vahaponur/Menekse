@@ -1,0 +1,4 @@
+# Unix line endings everywhere, so the scripts also run on Windows build machines.
+* text=auto eol=lf
+*.png binary
+*.jpg binary

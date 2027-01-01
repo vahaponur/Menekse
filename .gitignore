@@ -1,0 +1,16 @@
+# build output
+/build*/
+/dist/
+
+# a local copy of JUCE: a dependency, not part of this repository (see README.md)
+/libs/
+
+# old versions kept on the developer's own disk
+/backups/
+
+# editors and operating systems
+.DS_Store
+.cache/
+.vscode/
+.idea/
+compile_commands.json

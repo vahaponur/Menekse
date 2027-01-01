@@ -1,0 +1,33 @@
+Menekşe: macOS 11 veya üstü (Apple Silicon ve Intel)
+
+1. İhtiyacın olanı kendi Library klasörüne kopyala (Finder: Git > Klasöre Git):
+     Menekse.vst3       ->  ~/Library/Audio/Plug-Ins/VST3/
+     Menekse.component  ->  ~/Library/Audio/Plug-Ins/Components/     (Audio Unit: Logic, GarageBand)
+   Menekse.app tek başına çalışan sürümdür; Uygulamalar klasörüne koy.
+
+2. Bu sürüm Apple tarafından onaylanmış (notarized) değildir; macOS indirilen dosyayı engeller.
+   Terminal'de, kopyaladıkların için şu satırları çalıştır:
+     xattr -dr com.apple.quarantine ~/Library/Audio/Plug-Ins/VST3/Menekse.vst3
+     xattr -dr com.apple.quarantine ~/Library/Audio/Plug-Ins/Components/Menekse.component
+     xattr -dr com.apple.quarantine /Applications/Menekse.app
+
+3. DAW'ında plugin'leri yeniden tarat. Enstrüman olarak "Menekse" adıyla, üretici "Vahap Labs" altında görünür.
+
+Kaldırmak için kopyaladığın dosyaları sil. Kendi presetlerin burada durur:
+     ~/Library/Application Support/Vahap Labs/Menekse/
+
+----------------------------------------------------------------------------------------------------
+Menekşe: macOS 11 or newer (Apple Silicon and Intel)
+
+1. Copy what you need into your own Library folder (Finder: Go > Go to Folder):
+     Menekse.vst3       ->  ~/Library/Audio/Plug-Ins/VST3/
+     Menekse.component  ->  ~/Library/Audio/Plug-Ins/Components/     (Audio Unit: Logic, GarageBand)
+   Menekse.app is the standalone version. Put it in Applications.
+
+2. This build is not notarized by Apple, so macOS blocks it after a download.
+   In Terminal, run the three xattr lines above for the files you copied.
+
+3. Rescan plug-ins in your DAW. Menekse is an instrument by "Vahap Labs".
+
+To remove it, delete the files you copied. Your own presets are in
+     ~/Library/Application Support/Vahap Labs/Menekse/
