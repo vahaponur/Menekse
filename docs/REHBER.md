@@ -62,6 +62,8 @@ Bu rehber Menekşe'yi ilk kez açan biri için yazıldı. Baştan sona okuyabili
 2. `Menekse` dosyası tek başına çalışan sürümdür.
 3. DAW'ında plugin'leri yeniden tarat.
 
+Açılmazsa eksik bir sistem kütüphanesi olabilir; Ubuntu ve Debian için kurma komutu paketteki `INSTALL.txt` dosyasında.
+
 ### Listede nasıl görünür?
 
 Enstrüman (instrument / synth) olarak, **Menekse** adıyla (ş'siz), üretici **Vahap Labs** altında.
