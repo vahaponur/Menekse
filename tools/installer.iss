@@ -35,8 +35,11 @@ Compression=lzma2
 SolidCompression=yes
 
 [Messages]
+; The first page is the only one with this button, and it starts the installation.
+ButtonNext=&Install
+ClickNext=
 WelcomeLabel1={#Title} {#Version}
-WelcomeLabel2=By Asynced Labs. Free and open source.%n%nClose your music program if it is open, then click the button below. Everything goes to the right place by itself.%n%nIt works in Ableton Live, FL Studio, REAPER, Cubase and most other music programs.{#Also}%n%nIf you already have an older version, it is replaced. Your own presets stay.
+WelcomeLabel2=By Asynced Labs. Free and open source.%n%nClose your music program if it is open, then click Install. Everything goes to the right place by itself.%n%nIt works in Ableton Live, FL Studio, REAPER, Cubase and most other music programs.{#Also}%n%nIf you already have an older version, it is replaced. Your own presets stay.
 FinishedHeadingLabel={#Title} is installed
 FinishedLabelNoIcons=Open your music program and look for {#Plugin} in its list of plugins. If it is not there yet, scan for plugins in the settings of your music program.
 FinishedLabel=Open your music program and look for {#Plugin} in its list of plugins. If it is not there yet, scan for plugins in the settings of your music program.%n%nNo music program? Open {#Plugin} from the Start menu.
