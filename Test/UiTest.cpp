@@ -5,7 +5,14 @@
 
 static int failures = 0;
 static void check (bool ok, const juce::String& what) { std::printf ("%-92s %s\n", what.toRawUTF8(), ok ? "OK" : "FAIL"); if (! ok) ++failures; }
-static void pump (int ms = 60) { juce::MessageManager::getInstance()->runDispatchLoopUntil (ms); }
+// Lets the window work for this long. The window looks for changes 24 times a second, and on a busy machine those looks come late:
+// so this also waits until as many of them have happened as belong in the time (3 s at most).
+static void pump (int ms = 60)
+{
+    struct Ticks : juce::Timer { int n = 0; void timerCallback() override { ++n; } } ticks; ticks.startTimerHz (24);
+    auto* loop = juce::MessageManager::getInstance(); loop->runDispatchLoopUntil (ms);
+    for (int late = 0; ticks.n < ms / 50 && late < 3000; late += 10) loop->runDispatchLoopUntil (10);
+}
 
 struct Hand
 {
