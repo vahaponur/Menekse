@@ -68,7 +68,7 @@ inline void parseSteps (Pattern& p, const juce::String& text, bool arp)
         {
             s.note = 0;
             if (t == "-" || ! juce::CharacterFunctions::isDigit (t[0])) continue;
-            s.note = (int8_t) juce::jlimit (1, maxArpIndex, t[0] - '0');
+            s.note = (int8_t) juce::jlimit (1, maxArpIndex, (int) t[0] - '0');
             s.gate = Note;
             int oct = 0; for (int c = 1; c < t.length(); ++c) { if (t[c] == '+') ++oct; else if (t[c] == '-') --oct; }
             s.oct = (int8_t) juce::jlimit (-1, 2, oct);
