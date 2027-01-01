@@ -32,7 +32,7 @@ Menekşe plays one note at a time through a filter that can be pushed until it w
 
 ## Download
 
-**[Get the latest version](https://github.com/vahaponur/Menekse/releases/latest)** and pick the file for your system.
+**[Download the latest version](https://github.com/vahaponur/Menekse/releases/latest)** and pick the file for your system.
 
 | System | File | Status |
 | --- | --- | --- |
