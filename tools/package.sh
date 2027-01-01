@@ -35,7 +35,14 @@ case "$label" in
             if nm -gU "$bundle/Contents/MacOS/Menekse" | grep "4juce" >/dev/null; then echo "$bundle exports JUCE symbols" >&2; exit 1; fi
         done
         ;;
-    Windows-*) cp -R "$artefacts/VST3/Menekse.vst3" "$artefacts/Standalone/Menekse.exe" "$stage/" ;;
+    Windows-*)
+        cp -R "$artefacts/VST3/Menekse.vst3" "$artefacts/Standalone/Menekse.exe" "$stage/"
+        for binary in "$stage/Menekse.exe" "$stage/Menekse.vst3/Contents/x86_64-win/Menekse.vst3"; do
+            [ -f "$binary" ] || { echo "$binary is missing" >&2; exit 1; }
+            # these come with Microsoft's redistributable, which many computers do not have
+            if grep -aiE "(MSVCP|VCRUNTIME)[0-9]+(_[0-9])?\.dll" "$binary" >/dev/null; then echo "$binary needs the Visual C++ redistributable" >&2; exit 1; fi
+        done
+        ;;
     Linux-*)   cp -R "$artefacts/VST3/Menekse.vst3" "$artefacts/Standalone/Menekse" "$stage/" ;;
     *) echo "Unknown platform label: $label" >&2; exit 1 ;;
 esac

@@ -5,6 +5,9 @@ if(NOT CMAKE_OSX_DEPLOYMENT_TARGET)
     set(CMAKE_OSX_DEPLOYMENT_TARGET "11.0" CACHE STRING "Oldest macOS the plug-in runs on" FORCE)
 endif()
 
+# Windows: the C++ runtime goes into the plug-in, so that nobody has to install Microsoft's redistributable first.
+set(CMAKE_MSVC_RUNTIME_LIBRARY "MultiThreaded$<$<CONFIG:Debug>:Debug>")
+
 # The one place where the version lives. A release tag has to match it (v3.0.0).
 # Builds are native; the download for macOS is made with -DCMAKE_OSX_ARCHITECTURES="arm64;x86_64".
 project(Menekse VERSION 3.0.0 LANGUAGES C CXX)
